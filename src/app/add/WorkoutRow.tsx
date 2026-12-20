@@ -15,6 +15,8 @@ type Props = {
   /** True once the row has been opened: its card then stays mounted (hidden while closed), so nothing in it is lost or sent twice. */
   keep: boolean;
   onToggle: () => void;
+  /** Opens the row for one of the two things to do about an exercise that is not in Hevy. */
+  onOpenFor: (intent: "create" | "find") => void;
   onQuickPick: () => void;
   onRemove: () => void;
   canRemove: boolean;
@@ -28,7 +30,7 @@ type Props = {
 };
 
 /** One exercise of a workout: its place, the video's name (which opens the full card), what still needs deciding, and sets. */
-export default function WorkoutRow({ card, index, templates, dispatch, open, keep, onToggle, onQuickPick, onRemove, canRemove, disabled, alreadyIn = false, busy, removeDisabled, children }: Props) {
+export default function WorkoutRow({ card, index, templates, dispatch, open, keep, onToggle, onOpenFor, onQuickPick, onRemove, canRemove, disabled, alreadyIn = false, busy, removeDisabled, children }: Props) {
   const nameRef = useRef<HTMLButtonElement>(null);
   const id = `c${card.id}`;
   const chosen = templates.find((t) => t.id === card.templateId) ?? null;
@@ -51,7 +53,7 @@ export default function WorkoutRow({ card, index, templates, dispatch, open, kee
           {chosen ? (
             <span className="row-chosen">{chosen.title}</span>
           ) : (
-            <span className="row-need" id={`${id}-need`}>{choices.length > 0 ? WORKOUT.choose : WORKOUT.pick}</span>
+            <span className="row-need" id={`${id}-need`}>{choices.length > 0 ? WORKOUT.choose : WORKOUT.notInHevy}</span>
           )}
           {card.sets !== null && (
             <span className="row-sets">
@@ -63,6 +65,17 @@ export default function WorkoutRow({ card, index, templates, dispatch, open, kee
           {chosen && alreadyIn && !open && <span className="row-superset">{WORKOUT.alreadyInRoutine}</span>}
           {card.supersetGroup !== null && <span className="row-superset">{WORKOUT.superset}</span>}
         </div>
+        {/* Nothing in Hevy comes close: say so and offer the two ways on. Open, the card itself has the form and the search. */}
+        {!chosen && choices.length === 0 && !open && (
+          <div className="row-choices" role="group" aria-labelledby={`${id}-need`}>
+            <button type="button" className="btn small primary" aria-label={WORKOUT.createItLabel(card.name)} onClick={() => onOpenFor("create")}>
+              {WORKOUT.createIt}
+            </button>
+            <button type="button" className="btn small quiet" aria-label={WORKOUT.findSimilarLabel(card.name)} onClick={() => onOpenFor("find")}>
+              {WORKOUT.findSimilar}
+            </button>
+          </div>
+        )}
         {/* While the row is open the card's picker lists the same choices first, so they are not shown twice. */}
         {choices.length > 0 && !open && (
           <div className="row-choices" role="group" aria-labelledby={`${id}-need`}>

@@ -37,6 +37,8 @@ export default function WorkoutList({ state, templates, source, dispatch, onRemo
   const [quickPicked, setQuickPicked] = useState<ReadonlySet<number>>(() => new Set());
   // Pictures of rows just removed. The card itself leaves state at once; this only plays the exit.
   const [leaving, setLeaving] = useState<{ key: number; title: string; index: number; height: number }[]>([]);
+  // Where focus should land once the row it asked to open is drawn: the create form's first field, or the search box.
+  const want = useRef<{ cardId: number; intent: "create" | "find" } | null>(null);
   const leavingKey = useRef(0);
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
   const { cards } = state;
@@ -48,6 +50,17 @@ export default function WorkoutList({ state, templates, source, dispatch, onRemo
       pending.clear();
     };
   }, []);
+
+  useEffect(() => {
+    const wanted = want.current;
+    if (wanted === null || openId !== wanted.cardId) return;
+    want.current = null;
+    const panel = document.getElementById(`c${wanted.cardId}-panel`);
+    const field = wanted.intent === "create" ? panel?.querySelector<HTMLElement>(".create input, .create select") : document.getElementById(`c${wanted.cardId}-search`);
+    if (!field || (field as HTMLInputElement).disabled) return;
+    field.focus({ preventScroll: true });
+    field.scrollIntoView?.({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }, [openId]);
 
   function remove(cardId: number, title: string) {
     const index = cards.findIndex((c) => c.id === cardId);
@@ -84,6 +97,11 @@ export default function WorkoutList({ state, templates, source, dispatch, onRemo
       onToggle={() => {
         setKept((k) => (k.has(card.id) ? k : new Set(k).add(card.id)));
         setOpenId((o) => (o === card.id ? null : card.id));
+      }}
+      onOpenFor={(intent) => {
+        setKept((k) => (k.has(card.id) ? k : new Set(k).add(card.id)));
+        setOpenId(card.id);
+        want.current = { cardId: card.id, intent };
       }}
       onQuickPick={() => setQuickPicked((p) => (p.has(card.id) ? p : new Set(p).add(card.id)))}
       onRemove={() => remove(card.id, card.name)}

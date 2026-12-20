@@ -186,6 +186,7 @@ export function rankTemplates(name: string, templates: TemplateLite[], limit = 5
     const rest = hint.only ? [] : ranked.filter((r) => !hinted.includes(r));
     ranked = hint.first ? [...hinted, ...rest] : [...rest.slice(0, 2), ...hinted, ...rest.slice(2)];
   }
+  if (SAYS_TRICEPS.test(name) && !SAYS_NECK.test(name)) ranked = ranked.filter((r) => !isNeck(r.template));
   return ranked.slice(0, limit).map(({ template, score }) => ({ template, score }));
 }
 
@@ -316,6 +317,22 @@ const ASSIST_BAND = /(?<![a-z0-9])band(?:ed)?[\s-]+(?=assisted(?![a-z0-9]))/gi;
  * movements) is a "choose"; nothing near is "unmatched". Equipment named in the video narrows the tie by the title's label.
  */
 export function matchExercise(name: string, templates: TemplateLite[], equipmentGuess: EquipmentCategory | null = null): MatchResult {
+  const result = matchOnce(name, templates, equipmentGuess);
+  if (SAYS_NECK.test(name)) return result;
+  // A neck exercise is a neck exercise only when the name says so ("Lying Extension" is not "Lying Neck Extension").
+  if (result.kind === "matched") return isNeck(result.template) ? { kind: "unmatched" } : { ...result, ...(result.variants ? { variants: result.variants.filter((v) => !isNeck(v)) } : {}) };
+  if (result.kind === "choose") {
+    const options = result.options.filter((o) => !isNeck(o));
+    return options.length === result.options.length ? result : options.length > 0 ? { kind: "choose", options } : { kind: "unmatched" };
+  }
+  return result;
+}
+
+const SAYS_NECK = /(?<![a-z0-9])neck(?![a-z0-9])/i;
+const SAYS_TRICEPS = /(?<![a-z0-9])triceps?(?![a-z0-9])/i;
+const isNeck = (t: TemplateLite): boolean => SAYS_NECK.test(t.title);
+
+function matchOnce(name: string, templates: TemplateLite[], equipmentGuess: EquipmentCategory | null): MatchResult {
   const own = templates.filter((t) => t.is_custom && key(t.title) === key(name) && key(name) !== "");
   if (own.length > 0) return { kind: "matched", template: own.sort((a, b) => a.id.localeCompare(b.id))[0] };
   const open = openChoice(name);

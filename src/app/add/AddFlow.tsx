@@ -14,7 +14,7 @@ import { MESSAGES, PASTE_CODES, tooManyMessage, WORKOUT } from "./copy";
 import NamePrompt from "./NamePrompt";
 import PasteText from "./PasteText";
 import SourceChip from "./SourceChip";
-import { initialState, reduce, saveBlockers, supersetNames, toSaveRequest, type Action } from "./state";
+import { initialState, PICK_BLOCKER, reduce, saveBlockers, supersetNames, toSaveRequest, type Action } from "./state";
 import WorkoutList from "./WorkoutList";
 import { ensureSession, withSession } from "../session-client";
 import { PERMISSIONS_LINE } from "../copy";
@@ -298,7 +298,17 @@ export default function AddFlow({ url, paste = false, emptyLink = false, example
   const { templates, source, routines, routinesLimited, truncated, listLayout } = load;
   const adding = state.dest === "existing";
   const chosenRoutine = adding ? routines.find((r) => r.id === state.routineId) ?? null : null;
-  const blockers = saveBlockers(state);
+  // In a workout the per-exercise lines become one: how many need a choice and how many are not in Hevy at all.
+  const blockers = (() => {
+    const all = saveBlockers(state);
+    if (!listLayout) return all;
+    const unresolved = state.cards.filter((c) => c.templateId === null);
+    if (unresolved.length === 0) return all;
+    const choose = unresolved.filter((c) => templates.some((t) => c.choices.includes(t.id))).length;
+    const line = WORKOUT.stillNeed(choose, unresolved.length - choose);
+    let said = false;
+    return all.flatMap((b) => (b.startsWith(PICK_BLOCKER) ? (said ? [] : ((said = true), [line])) : [b]));
+  })();
   const ok = blockers.length === 0;
   const showHint = !ok && !saving && !saveError;
   const hint = showHint ? `${blockers[0]}${blockers.length > 1 ? ` (+${blockers.length - 1} more)` : ""}` : null;

@@ -143,11 +143,14 @@ const repsValid = (n: number | null): n is number => n !== null && Number.isInte
 const restValid = (n: number | null): n is number => n !== null && Number.isInteger(n) && n >= 0 && n <= MAX_REST_SECONDS;
 const setsValid = (n: number | null): n is number => n !== null && Number.isInteger(n) && n >= 1 && n <= MAX_SETS;
 
+/** The start of the line for a card with no Hevy exercise yet. */
+export const PICK_BLOCKER = "Pick or create the Hevy exercise for ";
+
 /** One plain-language line per thing that stops a save, in the order the page asks for them. */
 export function saveBlockers(s: State): string[] {
   const out: string[] = [];
   if (s.cards.length === 0) out.push("Add at least one exercise.");
-  for (const c of s.cards) if (c.templateId === null) out.push(`Pick or create the Hevy exercise for "${c.name}".`);
+  for (const c of s.cards) if (c.templateId === null) out.push(`${PICK_BLOCKER}"${c.name}".`);
   if (s.dest === "existing") {
     if (s.routineId === null) out.push("Choose a routine to add to.");
   } else if (s.title.trim() === "") out.push("Give the routine a name.");

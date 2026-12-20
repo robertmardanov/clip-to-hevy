@@ -128,6 +128,8 @@ export const ASK_NAMES: [names: string[], titles: string[]][] = [
   [["bayesian curl", "cable bayesian curl", "bayesian cable curl", "face away cable curl", "face away curl"], ["Behind the Back Curl (Cable)", "Bicep Curl (Cable)"]],
   [["recline curl", "reclined curl", "reclining curl"], ["Seated Incline Curl (Dumbbell)"]],
   [["kroc row"], ["Dumbbell Row"]],
+  // Hevy has no plain weighted dip, only a chest and a triceps one.
+  [["weighted dip", "dip weighted", "weighted dips", "dips weighted"], ["Chest Dip (Weighted)", "Triceps Dip (Weighted)"]],
   [["dumbbell chest press", "db chest press"], ["Bench Press (Dumbbell)"]],
   [["helms row"], ["Chest Supported Incline Row (Dumbbell)"]],
   [["behind the back lateral raise", "behind the back cable lateral raise", "cable behind the back lateral raise"], ["Lateral Raise (Cable)"]],

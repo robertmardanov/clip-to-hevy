@@ -40,7 +40,17 @@ export const WORKOUT = {
   singleHeading: "Add exercise",
   count: (n: number) => (n === 1 ? "1 exercise" : `${n} exercises`),
   truncated: "Showing the first 20 exercises in this video.",
-  pick: "Pick an exercise",
+  notInHevy: "Not in Hevy yet",
+  createIt: "Create it in Hevy",
+  createItLabel: (name: string) => `Create ${name} in Hevy`,
+  findSimilar: "Find a similar one",
+  findSimilarLabel: (name: string) => `Find a similar exercise for ${name}`,
+  /** The line above Save: how many exercises still need a Hevy exercise, and why. */
+  stillNeed: (choose: number, missing: number) => {
+    const n = choose + missing;
+    const parts = [choose > 0 && `${choose} to choose`, missing > 0 && `${missing} not in Hevy yet`].filter(Boolean);
+    return `${n === 1 ? "1 exercise still needs you" : `${n} exercises still need you`}: ${parts.join(", ")}.`;
+  },
   choose: "Choose one",
   alternatives: (names: string[]) => `Or: ${names.join(", ")}`,
   sets: (n: number) => (n === 1 ? "1 set" : `${n} sets`),
