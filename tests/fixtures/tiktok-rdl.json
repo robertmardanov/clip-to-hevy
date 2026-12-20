@@ -1,0 +1,25 @@
+{
+  "statusCode": 0,
+  "itemInfo": {
+    "itemStruct": {
+      "id": "7000000000000000002",
+      "desc": "proof you can add more weight than you think YOU CAN #gymtok #rdls ",
+      "author": {
+        "uniqueId": "glutes.by.ana"
+      },
+      "stickersOnItem": [
+        {
+          "stickerText": [
+            "my favourite glute lift, never skipping it",
+            "RDL’s"
+          ],
+          "stickerType": 4
+        }
+      ],
+      "imagePost": null,
+      "video": {
+        "duration": 11
+      }
+    }
+  }
+}

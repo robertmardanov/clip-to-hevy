@@ -1,0 +1,29 @@
+{
+  "statusCode": 0,
+  "itemInfo": {
+    "itemStruct": {
+      "id": "7000000000000000001",
+      "desc": "Setting up archer pulls so they hit the rear delts and upper back.  #gymtok #archerpulls #reardelts #back #gymtips ",
+      "author": {
+        "uniqueId": "pulls.with.sam"
+      },
+      "stickersOnItem": [
+        {
+          "stickerText": [
+            "SETTING UP\nARCHER PULLS…",
+            "Cable Set To \nShoulder Level ✅",
+            "Hold Cable & Brace With \nThe Other Arm ✅",
+            "Rotate Torso Sideways ✅",
+            "Pull Back Elbows \nFirst ✅",
+            "Feel It In Rear\nDelts/Upper Back ✅"
+          ],
+          "stickerType": 4
+        }
+      ],
+      "imagePost": null,
+      "video": {
+        "duration": 15
+      }
+    }
+  }
+}

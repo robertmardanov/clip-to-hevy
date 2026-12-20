@@ -1,0 +1,118 @@
+{
+  "id": "R-upper-1",
+  "title": "Upper A",
+  "folder_id": 4821,
+  "created_at": "2026-11-02T09:14:00.000Z",
+  "updated_at": "2026-12-01T18:30:12.000Z",
+  "exercises": [
+    {
+      "index": 1,
+      "title": "Pull Up",
+      "rest_seconds": 90,
+      "notes": "deprecated per-exercise notes",
+      "exercise_template_id": "TPL-PULLUP",
+      "superset_id": 0,
+      "pinned_notes": [
+        {
+          "id": "n1",
+          "content": "Full hang at the bottom",
+          "created_at": "2026-11-02T09:14:00.000Z"
+        },
+        {
+          "id": "n2",
+          "content": "From @coach on TikTok: https://www.tiktok.com/@coach/video/1",
+          "created_at": "2026-11-02T09:14:00.000Z"
+        }
+      ],
+      "sets": [
+        {
+          "index": 1,
+          "type": "warmup",
+          "weight_kg": null,
+          "reps": 5,
+          "rep_range": null,
+          "distance_meters": null,
+          "duration_seconds": null,
+          "custom_metric": null
+        },
+        {
+          "index": 2,
+          "type": "normal",
+          "weight_kg": 10,
+          "reps": null,
+          "rep_range": {
+            "start": 6,
+            "end": 8
+          },
+          "distance_meters": null,
+          "duration_seconds": null,
+          "custom_metric": null
+        },
+        {
+          "index": 3,
+          "type": "failure",
+          "weight_kg": 10,
+          "reps": null,
+          "rep_range": {
+            "start": 6,
+            "end": 8
+          },
+          "distance_meters": null,
+          "duration_seconds": null,
+          "custom_metric": null
+        }
+      ]
+    },
+    {
+      "index": 0,
+      "title": "Bench Press (Dumbbell)",
+      "rest_seconds": 120,
+      "notes": null,
+      "exercise_template_id": "TPL-DBBENCH",
+      "superset_id": 0,
+      "pinned_notes": [],
+      "sets": [
+        {
+          "index": 1,
+          "type": "normal",
+          "weight_kg": 32.5,
+          "reps": 10,
+          "rep_range": null,
+          "distance_meters": null,
+          "duration_seconds": null,
+          "custom_metric": null
+        },
+        {
+          "index": 2,
+          "type": "dropset",
+          "weight_kg": 22.5,
+          "reps": 12,
+          "rep_range": null,
+          "distance_meters": null,
+          "duration_seconds": null,
+          "custom_metric": null
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Plank",
+      "rest_seconds": null,
+      "exercise_template_id": "TPL-PLANK",
+      "superset_id": null,
+      "pinned_notes": [],
+      "sets": [
+        {
+          "index": 1,
+          "type": "normal",
+          "weight_kg": null,
+          "reps": null,
+          "rep_range": null,
+          "distance_meters": null,
+          "duration_seconds": 60,
+          "custom_metric": null
+        }
+      ]
+    }
+  ]
+}

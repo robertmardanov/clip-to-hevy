@@ -1,0 +1,46 @@
+{
+  "id": "R-real-1",
+  "title": "Full Body B",
+  "folder_id": null,
+  "updated_at": "2026-12-10T08:02:44.000Z",
+  "created_at": "2026-10-20T17:45:10.000Z",
+  "exercises": [
+    {
+      "index": 0,
+      "title": "Squat (Barbell)",
+      "notes": null,
+      "pinned_notes": [],
+      "exercise_template_id": "D04AC939",
+      "superset_id": null,
+      "sets": [
+        { "index": 0, "type": "warmup", "weight_kg": 60, "reps": 5, "rep_range": null, "distance_meters": null, "duration_seconds": null, "custom_metric": null },
+        { "index": 1, "type": "normal", "weight_kg": 100, "reps": 5, "rep_range": null, "distance_meters": null, "duration_seconds": null, "custom_metric": null }
+      ],
+      "rest_seconds": 180
+    },
+    {
+      "index": 1,
+      "title": "Lat Pulldown (Cable)",
+      "notes": "Lean back slightly",
+      "pinned_notes": [{ "content": "Lean back slightly" }],
+      "exercise_template_id": "6A6C31A5",
+      "superset_id": null,
+      "sets": [
+        { "index": 0, "type": "normal", "weight_kg": 55, "reps": null, "rep_range": { "start": 8, "end": 12 }, "distance_meters": null, "duration_seconds": null, "custom_metric": null }
+      ],
+      "rest_seconds": null
+    },
+    {
+      "index": 2,
+      "title": "Plank",
+      "notes": null,
+      "pinned_notes": [],
+      "exercise_template_id": "C6C9B8A0",
+      "superset_id": null,
+      "sets": [
+        { "index": 0, "type": "normal", "weight_kg": null, "reps": null, "rep_range": null, "distance_meters": null, "duration_seconds": 60, "custom_metric": null }
+      ],
+      "rest_seconds": 60
+    }
+  ]
+}

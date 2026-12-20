@@ -1,0 +1,242 @@
+[
+  {
+    "id": "A1B2C300",
+    "title": "Romanian Deadlift (Barbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "hamstrings",
+    "equipment": "barbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C301",
+    "title": "Romanian Deadlift (Dumbbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "hamstrings",
+    "equipment": "dumbbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C302",
+    "title": "Romanian Deadlift (Trap Bar)",
+    "type": "weight_reps",
+    "primary_muscle_group": "hamstrings",
+    "equipment": "other",
+    "is_custom": true
+  },
+  {
+    "id": "A1B2C303",
+    "title": "Deadlift (Barbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "lower_back",
+    "equipment": "barbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C304",
+    "title": "Stiff Leg Deadlift (Barbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "hamstrings",
+    "equipment": "barbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C305",
+    "title": "Bench Press (Barbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "chest",
+    "equipment": "barbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C306",
+    "title": "Bench Press (Dumbbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "chest",
+    "equipment": "dumbbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C307",
+    "title": "Incline Bench Press (Barbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "chest",
+    "equipment": "barbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C308",
+    "title": "Incline Bench Press (Dumbbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "chest",
+    "equipment": "dumbbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C309",
+    "title": "Incline Chest Press (Machine)",
+    "type": "weight_reps",
+    "primary_muscle_group": "chest",
+    "equipment": "machine",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C30A",
+    "title": "Decline Bench Press (Barbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "chest",
+    "equipment": "barbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C30B",
+    "title": "Seated Cable Row - V Grip (Cable)",
+    "type": "weight_reps",
+    "primary_muscle_group": "upper_back",
+    "equipment": "machine",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C30C",
+    "title": "Face Pull",
+    "type": "weight_reps",
+    "primary_muscle_group": "shoulders",
+    "equipment": "machine",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C30D",
+    "title": "Rear Delt Reverse Fly (Cable)",
+    "type": "weight_reps",
+    "primary_muscle_group": "shoulders",
+    "equipment": "machine",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C30E",
+    "title": "Lat Pulldown (Cable)",
+    "type": "weight_reps",
+    "primary_muscle_group": "lats",
+    "equipment": "machine",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C30F",
+    "title": "Pull Up",
+    "type": "weight_reps",
+    "primary_muscle_group": "lats",
+    "equipment": "none",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C310",
+    "title": "Squat (Barbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "quadriceps",
+    "equipment": "barbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C311",
+    "title": "Leg Press (Machine)",
+    "type": "weight_reps",
+    "primary_muscle_group": "quadriceps",
+    "equipment": "machine",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C312",
+    "title": "Hip Thrust (Barbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "glutes",
+    "equipment": "barbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C313",
+    "title": "Shoulder Press (Dumbbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "shoulders",
+    "equipment": "dumbbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C314",
+    "title": "Lateral Raise (Dumbbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "shoulders",
+    "equipment": "dumbbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C315",
+    "title": "Bicep Curl (Dumbbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "biceps",
+    "equipment": "dumbbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C316",
+    "title": "Triceps Pushdown",
+    "type": "weight_reps",
+    "primary_muscle_group": "triceps",
+    "equipment": "machine",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C317",
+    "title": "Plank",
+    "type": "duration",
+    "primary_muscle_group": "abdominals",
+    "equipment": "none",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C318",
+    "title": "Push Up",
+    "type": "reps_only",
+    "primary_muscle_group": "chest",
+    "equipment": "none",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C319",
+    "title": "Chest Dip",
+    "type": "bodyweight_reps",
+    "primary_muscle_group": "triceps",
+    "equipment": "none",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C31A",
+    "title": "Overhead Press (Barbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "shoulders",
+    "equipment": "barbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C31B",
+    "title": "Leg Curl (Machine)",
+    "type": "weight_reps",
+    "primary_muscle_group": "hamstrings",
+    "equipment": "machine",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C31C",
+    "title": "Hammer Curl (Dumbbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "biceps",
+    "equipment": "dumbbell",
+    "is_custom": false
+  },
+  {
+    "id": "A1B2C31D",
+    "title": "Bent Over Row (Barbell)",
+    "type": "weight_reps",
+    "primary_muscle_group": "upper_back",
+    "equipment": "barbell",
+    "is_custom": false
+  }
+]

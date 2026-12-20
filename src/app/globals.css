@@ -1,0 +1,433 @@
+/* Hevy-native look. Filled cards, no outlines, one blue, Inter.
+   Light and dark follow the device (prefers-color-scheme); there is no toggle.
+
+   FINAL COLOURS (checked by tests/contrast.test.ts; ratios are WCAG 2 contrast)
+   Starting values from the design were adjusted in small steps until the rule passed.
+
+   token          light      dark       what changed
+   --page         #F7F9FB    #000000    as designed
+   --surface      #FFFFFF    #1C1C1E    as designed
+   --raised       #F2F4F7    #2C2C2E    as designed
+   --ink          #191A1B    #FFFFFF    as designed
+   --muted        #5F656B    #9AA0A6    light darkened from #83898F (3.35 on page; #656B71 still gave 4.3 on the wash over raised); dark as designed
+   --line         #E4E6E9    #38383A    as designed (borders only, carries no text)
+   --action       #2074DA    #2074DA    darkened from #267FE8 (3.97 with white) so white text passes
+   --action-text  #1760BA    #5AA5F7    light darkened from #267FE8 (3.61 on raised); dark lightened from #4A9BF5 (4.14 on the wash over raised)
+   --action-wash  10% action 16% action  translucent; text on it is checked over page, surface, raised
+   --on-action    #FFFFFF    #FFFFFF
+   --success      #1E8E3E    #34C759    as designed
+   --danger       #C62828    #FF8A80    as designed
+   --on-success   #FFFFFF    #000000    tick on the success circle: light 4.21, dark 10.1 (test asserts >= 3)
+   --tag-bg       #FFF1C2    #3D3008    amber pill (the "not from the video" mark)
+   --tag-ink      #7A4B00    #FFCB52
+
+   Ratios (page / surface / raised), light:
+     white on action 4.59 | muted 5.59 / 5.90 / 5.35 | action-text 5.82 / 6.14 / 5.58
+     on the 10% wash over page / surface / raised: muted 4.94 / 5.18 / 4.72, action-text 5.14 / 5.39 / 4.92
+   Ratios, dark:
+     white on action 4.59 | muted 7.95 / 6.44 / 5.28 | action-text 8.16 / 6.61 / 5.42
+     on the 16% wash over page / surface / raised: muted 7.08 / 5.49 / 4.51, action-text 7.26 / 5.63 / 4.63
+   ink: light 16.51 / 17.43 / 15.82, dark 21.00 / 17.01 / 13.94; over the wash it stays above 11.9.
+   danger on page / surface / raised: light 5.33 / 5.62 / 5.10, dark 9.20 / 7.45 / 6.10.
+   tag-ink on tag-bg: light 6.57, dark 8.57. success on surface: light 4.21, dark 7.66. */
+
+:root {
+  color-scheme: light dark;
+  --page: #F7F9FB;
+  --surface: #FFFFFF;
+  --raised: #F2F4F7;
+  --ink: #191A1B;
+  --muted: #5F656B;
+  --line: #E4E6E9;
+  --action: #2074DA;
+  --action-text: #1760BA;
+  --action-wash: color-mix(in srgb, var(--action) 10%, transparent);
+  --on-action: #FFFFFF;
+  --success: #1E8E3E;
+  --on-success: #FFFFFF;
+  --danger: #C62828;
+  --tag-bg: #FFF1C2;
+  --tag-ink: #7A4B00;
+  --radius: 12px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --font: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #000000;
+    --surface: #1C1C1E;
+    --raised: #2C2C2E;
+    --ink: #FFFFFF;
+    --muted: #9AA0A6;
+    --line: #38383A;
+    --action: #2074DA;
+    --action-text: #5AA5F7;
+    --action-wash: color-mix(in srgb, var(--action) 16%, transparent);
+    --on-action: #FFFFFF;
+    --success: #34C759;
+    --on-success: #000000;
+    --danger: #FF8A80;
+    --tag-bg: #3D3008;
+    --tag-ink: #FFCB52;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; font-family: var(--font); }
+body {
+  min-height: 100dvh;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+a { color: var(--action-text); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+button, input, select, textarea { font-family: inherit; }
+select { cursor: pointer; }
+input:disabled, select:disabled, textarea:disabled { cursor: not-allowed; }
+/* /add has a fixed save bar: keep a field the browser scrolls to (keyboard, Tab) clear of it. */
+html:has(.savebar) { scroll-padding-bottom: 9rem; }
+:focus-visible { outline: 2px solid var(--action-text); outline-offset: 2px; }
+
+/* ---------- shell ---------- */
+.site-header {
+  max-width: 36rem; margin: 0 auto; padding: 0.75rem 1.25rem 0;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem 0.75rem;
+}
+.site-header .brand {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px;
+  color: var(--ink); font-weight: 700; letter-spacing: -0.01em; text-decoration: none;
+}
+.site-header .works { font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
+
+.page { max-width: 36rem; margin: 0 auto; padding: 1.25rem 1.25rem 10rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.page > .chip { align-self: flex-start; }
+.page.plain { padding-bottom: 3rem; }
+.site-footer { max-width: 36rem; margin: 0 auto; padding: 0 1.25rem 2rem; font-size: 0.8125rem; color: var(--muted); }
+/* On /add the fixed save bar sits over the foot of the page: leave room for it below the footer text. */
+body:has(.savebar) .page { padding-bottom: 1.25rem; }
+body:has(.savebar) .site-footer { padding-bottom: 9rem; }
+.display { font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+h1.display { font-size: clamp(1.75rem, 8vw, 2.25rem); overflow-wrap: anywhere; }
+h2.display { font-size: 1.25rem; letter-spacing: -0.02em; }
+.lede { font-size: 1.0625rem; color: var(--muted); max-width: 30rem; }
+.muted { color: var(--muted); }
+.stack { display: grid; gap: 0.75rem; }
+
+.steps { list-style: none; counter-reset: s; display: grid; gap: 0.75rem; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.5rem; align-items: baseline; }
+.steps li::before { content: counter(s) "."; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.steps li > * { min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-align: center;
+  min-height: 48px; padding: 0.25rem 1.25rem; border-radius: var(--radius); border: 0;
+  background: var(--raised); color: var(--ink); font: 600 1rem/1.25 var(--font); text-decoration: none; cursor: pointer;
+  transition: transform 150ms var(--ease), background-color 150ms var(--ease), opacity 150ms var(--ease);
+}
+.btn:hover { background: color-mix(in srgb, var(--ink) 8%, var(--raised)); }
+.btn:active { transform: scale(0.98); }
+.btn.primary { background: var(--action); color: var(--on-action); }
+.btn.primary:hover { background: color-mix(in srgb, #000 12%, var(--action)); }
+.btn.small { min-height: 44px; padding: 0.25rem 0.9rem; font-size: 0.9375rem; }
+.btn.quiet { background: transparent; color: var(--action-text); }
+.btn.quiet:hover { background: var(--action-wash); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+.btn .spin, .spin { animation: spin 0.8s linear infinite; }
+@media (max-width: 600px) {
+  .page .btn.primary:not(.small) { width: 100%; }
+}
+
+/* ---------- fields ---------- */
+.field { display: grid; gap: 0.35rem; min-width: 0; }
+.field > label, .label { font-weight: 600; font-size: 0.875rem; }
+input[type="text"], input[type="url"], input[type="search"], input[type="number"], textarea, select {
+  width: 100%; min-height: 48px; padding: 0 0.9rem; font: 400 1rem var(--font); /* 16px+ stops iOS zooming on focus */
+  color: var(--ink); background: var(--raised); border: 0; border-radius: var(--radius);
+  transition: box-shadow 150ms var(--ease);
+}
+textarea { min-height: 8rem; padding: 0.7rem 0.9rem; resize: vertical; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+input:focus, textarea:focus, select:focus { outline: none; box-shadow: 0 0 0 2px var(--action-text); }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--action-text); outline-offset: 2px; box-shadow: none; }
+
+/* Where should this go? -- two real radios drawn as a segmented control. The legend is a label above the control,
+   not inside it: floated so it lays out as an ordinary block, and the grey track wraps only the two segments. */
+.choices { border: 0; min-width: 0; }
+.choices legend { float: left; width: 100%; font-weight: 600; font-size: 0.875rem; margin-bottom: 0.4rem; padding: 0; }
+.segmented-track {
+  clear: both; display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; padding: 0.25rem;
+  background: var(--raised); border-radius: var(--radius);
+}
+.choice {
+  position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 48px; padding: 0.25rem 0.5rem; cursor: pointer; border-radius: 9px; font-weight: 500; font-size: 0.9375rem;
+  color: var(--muted); background: transparent; transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+/* selected: the lifted segment, plus ink and a heavier weight, so the state is not carried by a fill alone */
+.choice:has(input:checked) { background: var(--surface); color: var(--ink); font-weight: 700; }
+.choice:has(input:disabled), .choice input:disabled { cursor: not-allowed; }
+.choice:has(input:disabled) { opacity: 0.5; }
+.choice:has(input:focus-visible) { outline: 2px solid var(--action-text); outline-offset: 2px; }
+/* Information only: quiet text in the muted ink, never a tag or a warning. */
+.already { font-weight: 600; }
+
+/* ---------- cards ---------- */
+.card { background: var(--surface); border-radius: var(--radius); padding: 1rem; display: grid; gap: 1rem; min-width: 0; }
+.card h2 { font-weight: 700; font-size: 1.125rem; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); overflow-wrap: anywhere; }
+/* Blue is for actions and the exercise name: only the exercise card's heading carries it, and only once an exercise is chosen. */
+.exercise-card:not(.unchosen) h2 { color: var(--action-text); }
+.card h2:focus { outline: none; }
+.card h2:focus-visible { outline: 2px solid var(--action-text); outline-offset: 2px; border-radius: 4px; }
+.card .heard { font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; }
+.superset-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; min-width: 0; }
+.superset-line .heard { flex: 1 1 10rem; min-width: 0; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; min-width: 0; }
+.card-head h2 { flex: 1 1 9rem; min-width: 0; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-left: auto; }
+/* Remove deletes the card at once, so it reads as a destructive action, apart from Change. */
+.btn.quiet.danger-quiet { color: var(--danger); }
+.btn.quiet.danger-quiet:hover { background: var(--raised); }
+@media (max-width: 359px) { .card-actions { flex-basis: 100%; margin-left: 0; } }
+/* align-items: start, so a "not from the video" tag under one field does not stretch the other field's input. */
+.numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: start; }
+
+/* The round placeholder where Hevy shows an exercise thumbnail: neutral, since blue is kept for actions and the name. */
+.badge {
+  display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--raised); color: var(--muted);
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 0.4rem; justify-self: start; max-width: 100%; min-height: 32px; padding: 0.15rem 0.75rem;
+  border-radius: 999px; background: var(--raised); color: var(--muted); font-size: 0.875rem; font-weight: 500; overflow-wrap: anywhere;
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 0.25rem; justify-self: start; padding: 0.05rem 0.6rem; border-radius: 999px;
+  background: var(--action-wash); color: var(--action-text); font-size: 0.8125rem; font-weight: 600;
+}
+.guess {
+  display: inline-block; justify-self: start; padding: 0.05rem 0.6rem; border-radius: 999px;
+  background: var(--tag-bg); color: var(--tag-ink); font-size: 0.8125rem; font-weight: 600;
+}
+.label.guess { border-radius: var(--radius); justify-self: start; }
+.hint { font-size: 0.875rem; color: var(--muted); }
+
+/* sets / reps table echo (divs, not a table: it is a picture, hidden from assistive tech) */
+.table-mirror { width: 100%; font-size: 0.9375rem; font-variant-numeric: tabular-nums; display: grid; }
+.table-mirror .sets-head, .table-mirror .sets-row { display: grid; grid-template-columns: 4rem 1fr; gap: 0.5rem; padding: 0.5rem 0.75rem; min-width: 0; overflow-wrap: anywhere; }
+.table-mirror .sets-head { font-size: 0.8125rem; font-weight: 600; color: var(--muted); padding-top: 0.35rem; padding-bottom: 0.35rem; }
+.table-mirror .sets-row:nth-of-type(even) { background: var(--raised); border-radius: 8px; }
+.table-mirror .sets-row { animation-name: fade; animation-duration: 150ms; }
+.table-mirror .more { color: var(--muted); font-size: 0.875rem; padding: 0.35rem 0.75rem; }
+
+/* ---------- workout list ----------
+   A clip with two or more exercises: one surface, a row per exercise with hairlines between, and the opened row's card
+   drawn on that same surface (no box of its own). Rows that still need a decision say so in words. */
+.workout-count { display: grid; gap: 0.25rem; }
+.workout-count > p:first-child { font-weight: 600; }
+.workout-list { list-style: none; display: grid; min-width: 0; background: var(--surface); border-radius: var(--radius); }
+.workout-item { min-width: 0; }
+.workout-item + .workout-item { border-top: 1px solid var(--line); }
+.workout-row {
+  display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; align-items: center; gap: 0.25rem;
+  padding: 0.5rem 0.5rem 0.75rem 0.75rem; min-width: 0;
+}
+.row-num { align-self: start; padding-top: 0.65rem; color: var(--muted); font-weight: 600; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+/* The video's name is the row's tap target: as wide as its column, and at least 44px tall. */
+.row-name {
+  display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 44px; padding: 0.25rem 0.5rem; border: 0; border-radius: var(--radius);
+  background: transparent; color: var(--ink); font: 600 1rem/1.3 var(--font); text-align: left; cursor: pointer; overflow-wrap: anywhere;
+  transition: background-color 150ms var(--ease);
+}
+.row-name:hover { background: var(--raised); }
+.row-video { flex: 1; min-width: 0; }
+.row-chevron { flex: none; color: var(--muted); transition: rotate 200ms var(--ease); }
+.row-name[aria-expanded="true"] .row-chevron { rotate: 180deg; }
+/* 0.25rem grid gap + 0.5rem = 0.75rem between the row's main tap target and Remove. */
+.row-remove { align-self: start; margin-left: 0.5rem; }
+.row-meta, .row-choices { grid-column: 2 / -1; min-width: 0; padding-left: 0.5rem; }
+.row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; font-size: 0.9375rem; }
+/* Blue is the chosen exercise's name; a row still waiting for one says so in ink. */
+.row-chosen { color: var(--action-text); font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.row-need { color: var(--ink); font-weight: 600; }
+.row-sets { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; color: var(--muted); }
+/* A row in a superset says so in words, in the same muted ink as its sets. */
+.row-superset { color: var(--muted); font-weight: 600; }
+.row-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.25rem; }
+/* Full Hevy titles can be long ("Shoulder Press (Machine Plates)"): they wrap inside the button, never sideways. */
+.row-choices .btn { max-width: 100%; justify-content: flex-start; text-align: left; overflow-wrap: anywhere; }
+.row-panel { padding: 0 0.75rem 1rem; min-width: 0; }
+/* Opening is the person's action: a short fade, replayed each time the panel is shown. */
+.row-panel:not([hidden]) { animation: fade 150ms var(--ease) both; }
+.card.exercise-card.in-row { background: none; padding: 0; border-radius: 0; }
+
+/* ---------- picker ---------- */
+.picker { display: grid; gap: 0.5rem; }
+.options { list-style: none; display: grid; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.options > li + li { border-top: 1px solid var(--line); }
+.option {
+  position: relative; width: 100%; min-height: 48px; text-align: left; padding: 0.5rem 2.5rem 0.5rem 0.9rem; cursor: pointer;
+  border: 0; background: transparent; color: var(--ink); font: 600 1rem/1.3 var(--font); overflow-wrap: anywhere;
+  transition: background-color 200ms var(--ease), transform 150ms var(--ease);
+}
+.option:hover { background: var(--raised); }
+.option:active { transform: scale(0.99); }
+.option small { display: block; font-weight: 400; color: var(--muted); }
+.option:disabled { opacity: 0.5; cursor: not-allowed; }
+.option[aria-pressed="true"] { background: var(--action-wash); }
+.option .pill { margin-left: 0.5rem; }
+.option .tick { position: absolute; right: 0.9rem; top: 50%; translate: 0 -50%; color: var(--action-text); }
+.option .tick path { stroke-dasharray: 30; animation: draw 200ms var(--ease) both; }
+.pick-prompt { font-weight: 600; }
+/* Sits inside the exercise card: no box of its own, the heading groups it. */
+.create { padding: 0; }
+.create h3 { font-size: 1rem; font-weight: 700; }
+.notice.with-icon { display: flex; align-items: flex-start; gap: 0.6rem; }
+.notice.with-icon > svg { flex: none; margin-top: 0.1rem; }
+.notice .after { display: block; margin-top: 0.3rem; }
+.notice a.after { display: flex; align-items: center; min-height: 44px; margin-top: 0; }
+
+/* ---------- cues ---------- */
+.cues { list-style: none; display: grid; gap: 0.5rem; }
+.cue { display: flex; gap: 0.4rem; }
+.cue input { flex: 1; min-width: 0; }
+.note-row { display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.4rem; background: var(--raised); border-radius: var(--radius); }
+.note-row input { background: transparent; }
+.cue.locked > svg { flex: none; }
+.cue.locked {
+  align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere;
+  padding: 0.65rem 0.8rem; background: var(--raised); border-radius: var(--radius);
+}
+.icon-btn {
+  display: inline-grid; place-items: center; min-width: 44px; min-height: 48px; border: 0; border-radius: var(--radius);
+  background: var(--raised); color: var(--ink); font: 600 1.1rem var(--font); cursor: pointer;
+  transition: transform 150ms var(--ease), background-color 150ms var(--ease);
+}
+.icon-btn:hover { background: color-mix(in srgb, var(--ink) 8%, var(--raised)); }
+.icon-btn:active { transform: scale(0.98); }
+.icon-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.cue .icon-btn { background: transparent; color: var(--muted); }
+
+/* ---------- save bar ---------- */
+.savebar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  padding: 0.75rem max(1.25rem, env(safe-area-inset-right)) calc(0.75rem + env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+  background: var(--page); border-top: 1px solid var(--line);
+}
+.savebar .inner { max-width: 36rem; margin: 0 auto; display: grid; gap: 0.5rem; }
+.savebar .btn { width: 100%; }
+/* A landscape phone is too short for a fixed bar: it scrolls with the page, and no clearance is kept for it. */
+@media (max-height: 500px) {
+  .savebar { position: static; padding-left: 0; padding-right: 0; }
+  html:has(.savebar) { scroll-padding-bottom: 0; }
+  body:has(.savebar) .site-footer { padding-bottom: 2rem; }
+}
+.save-hint { animation: fade 150ms var(--ease) both; font-size: 0.875rem; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+
+/* ---------- notices ---------- */
+.notice { padding: 0.85rem 1rem; border-radius: var(--radius); background: var(--surface); overflow-wrap: anywhere; }
+.notice.error { color: var(--danger); background: var(--surface); }
+.notice.error a, .notice.error .btn { color: var(--ink); }
+.prose { display: grid; gap: 1rem; max-width: 34rem; }
+.prose h2 { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; }
+.prose ul { padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+.footer { font-size: 0.9375rem; margin-top: 0.5rem; }
+.footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+code.copy {
+  display: block; margin: 0.4rem 0; padding: 0.7rem 0.8rem; background: var(--raised); border-radius: var(--radius);
+  font: 0.875rem var(--mono); overflow-wrap: anywhere; user-select: all; -webkit-user-select: all;
+}
+
+/* ---------- skeleton, success, phone frame ---------- */
+.skeleton { border-radius: var(--radius); min-height: 8rem; }
+.card.skeleton { gap: 0.75rem; }
+.card.skeleton .sk-block {
+  background: linear-gradient(90deg, var(--raised) 0%, color-mix(in srgb, var(--ink) 8%, var(--raised)) 50%, var(--raised) 100%);
+  background-size: 200% 100%; animation: shimmer 1.2s linear infinite;
+}
+.sk-head { display: flex; align-items: center; gap: 0.75rem; }
+.sk-block { display: block; border-radius: 8px; }
+.sk-round { width: 40px; height: 40px; border-radius: 50%; flex: none; }
+.sk-line { height: 1.25rem; width: 60%; }
+.sk-row { height: 2.25rem; }
+.sk-short { width: 70%; }
+.success-panel { display: grid; justify-items: center; gap: 1rem; text-align: center; padding: 2rem 1rem; animation: fade 250ms var(--ease) both; }
+.success-panel .tick-circle { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--success); color: var(--on-success); }
+.success-panel .tick-circle path { stroke-dasharray: 30; animation: draw 300ms 100ms var(--ease) both; }
+.success-panel .stack { width: 100%; }
+
+/* ---------- home ---------- */
+.hero { display: grid; gap: 0.75rem; }
+/* The connection card is reserved at the height of its tallest state, not connected: the button (48px), the gap and the
+   two-line permissions hint (2 x 0.875rem x 1.5). Nothing below it moves when /api/me answers. */
+.connection:not(:has(.connected)) { min-height: calc(48px + 0.75rem + 2.625rem); }
+.card:has(.connected) { padding: 0.75rem 1rem; }
+.connected { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; min-width: 0; }
+.connected-icon { flex: none; color: var(--success); }
+.connected-text { display: grid; flex: 1; min-width: 0; line-height: 1.3; }
+.connected-title { font-weight: 600; }
+.connected-user { font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; }
+
+.page.home { gap: 2rem; }
+.home-notices:empty { display: none; }
+.home-media { margin: 0; display: grid; gap: 0.75rem; justify-items: center; }
+.promo-frame { position: relative; width: 100%; max-width: 300px; aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+/* The poster, by theme: the video has no poster attribute because that cannot follow the colour scheme. */
+.promo-frame { background: var(--surface) url(/promo-poster-light.jpg) center / cover no-repeat; }
+@media (prefers-color-scheme: dark) { .promo-frame { background-image: url(/promo-poster.jpg); } }
+.promo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.promo-toggle {
+  position: absolute; right: 0.75rem; bottom: 0.75rem; width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0;
+  display: grid; place-items: center; cursor: pointer; background: rgb(0 0 0 / 0.55); color: #fff;
+}
+.promo-toggle:hover { background: rgb(0 0 0 / 0.7); }
+.promo-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px var(--action-text); }
+.share-action { display: grid; gap: 0.75rem; }
+/* Inline, so a wrapped line keeps normal spacing; the padding (cancelled by the margin) keeps a 44px tap area. */
+.share-action .hint a { display: inline-block; padding-block: 0.75rem; margin-block: -0.75rem; }
+.share-action .steps { margin-top: 0.5rem; }
+.btn:focus-visible, .share-action a:focus-visible, .home-paste a:focus-visible { outline: 2px solid var(--action-text); outline-offset: 2px; }
+.home-paste, .home-rest { gap: 0.75rem; }
+.home-rest { display: grid; }
+.home-rest .footer { text-align: center; margin-top: 0; }
+@media (min-width: 900px) {
+  .page.home { max-width: none; width: fit-content; display: grid; grid-template-columns: auto minmax(0, 34rem); column-gap: 3.5rem; row-gap: 2rem; align-items: start; margin-inline: auto; }
+  .page.home > * { grid-column: 2; }
+  .page.home > .home-media { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: 2rem; }
+  .promo-frame { max-width: 340px; width: 340px; }
+}
+
+/* ---------- motion ---------- */
+/* A removed row's picture: fades and collapses for REMOVE_MS (see motion.ts), then React drops it. It starts at the
+   height the row had (--h, measured on removal) and ends at nothing, hairline included, so when the timer drops the
+   picture nothing below moves. Never rendered under reduced motion. */
+.workout-item.leaving {
+  display: flex; align-items: center; overflow: hidden; pointer-events: none; padding: 0 1rem 0 2.75rem;
+  animation: leave 200ms var(--ease) both;
+}
+.leaving-title {
+  min-width: 0; font-weight: 600; font-size: 1rem; line-height: 1.3; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.enter, .enter-item { animation: rise 250ms var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+.enter-item { animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes leave {
+  from { opacity: 1; height: var(--h, 4rem); }
+  to { opacity: 0; height: 0; border-top-width: 0; }
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes draw { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

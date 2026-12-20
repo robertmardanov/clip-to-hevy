@@ -1,0 +1,44 @@
+{
+  "statusCode": 0,
+  "itemInfo": {
+    "itemStruct": {
+      "id": "7700000000000000001",
+      "desc": "talking through my chest day",
+      "author": {
+        "uniqueId": "talky.coach"
+      },
+      "stickersOnItem": [],
+      "imagePost": null,
+      "video": {
+        "duration": 30,
+        "claInfo": {
+          "originalLanguageInfo": {
+            "language": "eng-US"
+          }
+        },
+        "subtitleInfos": [
+          {
+            "Format": "webvtt",
+            "LanguageCodeName": "spa-ES",
+            "LanguageID": "3",
+            "Size": "2100",
+            "Source": "MT",
+            "Url": "https://v16m-webapp.tiktokcdn-us.com/sub/es.vtt?x=1",
+            "UrlExpire": 1900000000,
+            "Version": "1"
+          },
+          {
+            "Format": "webvtt",
+            "LanguageCodeName": "eng-US",
+            "LanguageID": "1",
+            "Size": "6172",
+            "Source": "ASR",
+            "Url": "https://v16m-webapp.tiktokcdn-us.com/sub/en.vtt?x=1",
+            "UrlExpire": 1900000000,
+            "Version": "1"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "statusCode": 0,
+  "itemInfo": {
+    "itemStruct": {
+      "id": "7000000000000000003",
+      "desc": "heavy incline press session 2/5/26 @PRX  #gym #prx #incline ",
+      "author": {
+        "uniqueId": "lifts.with.sam"
+      },
+      "stickersOnItem": [
+        {
+          "stickerText": [
+            "trying the PRX method"
+          ],
+          "stickerType": 4
+        }
+      ],
+      "imagePost": null,
+      "video": {
+        "duration": 15
+      }
+    }
+  }
+}

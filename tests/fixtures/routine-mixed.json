@@ -1,0 +1,108 @@
+{
+  "id": "R-mixed-1",
+  "title": "Full body",
+  "folder_id": null,
+  "created_at": "2026-12-05T08:00:00.000Z",
+  "updated_at": "2026-12-06T08:00:00.000Z",
+  "exercises": [
+    {
+      "index": 0,
+      "title": "Squat (Barbell)",
+      "rest_seconds": 180,
+      "exercise_template_id": "TPL-SQUAT",
+      "superset_id": null,
+      "pinned_notes": [
+        {
+          "id": "m1",
+          "content": "Brace before descending",
+          "created_at": "2026-12-05T08:00:00.000Z"
+        }
+      ],
+      "sets": [
+        {
+          "index": 0,
+          "type": "warmup",
+          "weight_kg": 40,
+          "reps": 8,
+          "rep_range": null,
+          "distance_meters": null,
+          "duration_seconds": null,
+          "custom_metric": null
+        },
+        {
+          "index": 1,
+          "type": "normal",
+          "weight_kg": 100,
+          "reps": 5,
+          "rep_range": null,
+          "distance_meters": null,
+          "duration_seconds": null,
+          "custom_metric": null
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "title": "Farmer's Walk",
+      "rest_seconds": 60,
+      "exercise_template_id": "TPL-FARMER",
+      "superset_id": null,
+      "pinned_notes": [],
+      "sets": [
+        {
+          "index": 0,
+          "type": "normal",
+          "weight_kg": 32,
+          "reps": null,
+          "rep_range": null,
+          "distance_meters": 40,
+          "duration_seconds": null,
+          "custom_metric": null
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Curl (Dumbbell)",
+      "rest_seconds": 45,
+      "exercise_template_id": "TPL-CURL",
+      "superset_id": 1,
+      "pinned_notes": [],
+      "sets": [
+        {
+          "index": 0,
+          "type": "normal",
+          "weight_kg": 12,
+          "reps": null,
+          "rep_range": {
+            "start": 10,
+            "end": 12
+          },
+          "distance_meters": null,
+          "duration_seconds": null,
+          "custom_metric": null
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Triceps Pushdown",
+      "rest_seconds": 45,
+      "exercise_template_id": "TPL-PUSHDOWN",
+      "superset_id": 1,
+      "pinned_notes": [],
+      "sets": [
+        {
+          "index": 0,
+          "type": "failure",
+          "weight_kg": 25,
+          "reps": 12,
+          "rep_range": null,
+          "distance_meters": null,
+          "duration_seconds": null,
+          "custom_metric": null
+        }
+      ]
+    }
+  ]
+}
