@@ -97,26 +97,26 @@ test("21 exercises load as the first 20 and say so", async () => {
   expect(within(rows()[0]).getByText("2 sets")).toBeTruthy();
 });
 
-test("row states: the Hevy name when matched (variants or not), Choose one buttons for different exercises, Not in Hevy yet when unmatched", async () => {
+test("row states: the Hevy name when matched (variants or not), Choose one buttons for different exercises, Not in the Hevy app when unmatched", async () => {
   render(<AddFlow url={URL_PARAM} />);
   await list();
   expect(within(row("Barbell bench press")).getByText("Bench Press (Barbell)")).toBeTruthy();
   expect(within(row("Romanian Deadlift")).getByText("Romanian Deadlift (Trap Bar)")).toBeTruthy();
   expect(within(row("Romanian Deadlift")).queryByRole("group")).toBeNull();
   expect(within(row("Incline Press")).getByRole("group", { name: "Choose one" })).toBeTruthy();
-  expect(within(row("Archer Pull")).getByText("Not in Hevy yet")).toBeTruthy();
+  expect(within(row("Archer Pull")).getByText("Not in the Hevy app")).toBeTruthy();
   expect(within(row("Archer Pull")).queryByRole("group", { name: "Choose one" })).toBeNull();
 });
 
 test("a quick choice picks the exercise, the row shows it, and the save hint counts one fewer", async () => {
   render(<AddFlow url={URL_PARAM} />);
   await list();
-  expect(hint()).toBe('2 exercises still need you: 1 to choose, 1 not in Hevy yet.');
+  expect(hint()).toBe('2 exercises still need you: 1 to choose, 1 not in the Hevy app.');
   const group = within(row("Incline Press")).getByRole("group", { name: "Choose one" });
   await userEvent.click(within(group).getByRole("button", { name: "Incline Bench Press (Barbell)" }));
   expect(within(row("Incline Press")).queryByRole("group")).toBeNull();
   expect(within(row("Incline Press")).getByText("Incline Bench Press (Barbell)")).toBeTruthy();
-  expect(hint()).toBe('1 exercise still needs you: 1 not in Hevy yet.');
+  expect(hint()).toBe('1 exercise still needs you: 1 not in the Hevy app.');
 });
 
 test("Change on a preselected same-movement row lists its variants first", async () => {
@@ -454,32 +454,33 @@ test("with Suggest cues in flight on one row, the other row's Remove is off; aft
 // ---- an exercise that is not in Hevy explains itself (owner report 2026-12-19) ----
 const customCalls = () => fetchMock.mock.calls.filter((c) => String(c[0]) === "/api/custom-exercise");
 
-test("a row with no match says Not in Hevy yet and offers Create it in Hevy and Find a similar one; a Choose one row offers neither", async () => {
+test("a row with no match says Not in the Hevy app and offers Create custom exercise and Find a similar one; a Choose one row offers neither", async () => {
   render(<AddFlow url={URL_PARAM} />);
   await list();
   const archer = row("Archer Pull");
-  expect(within(archer).getByText("Not in Hevy yet")).toBeTruthy();
+  expect(within(archer).getByText("Not in the Hevy app")).toBeTruthy();
   expect(within(archer).queryByText("Pick an exercise")).toBeNull();
-  const create = within(archer).getByRole("button", { name: "Create Archer Pull in Hevy" });
+  const create = within(archer).getByRole("button", { name: "Create custom exercise: Archer Pull" });
   const find = within(archer).getByRole("button", { name: "Find a similar exercise for Archer Pull" });
-  expect(create.textContent).toBe("Create it in Hevy");
+  expect(create.textContent).toBe("Create custom exercise");
   expect(find.textContent).toBe("Find a similar one");
+  expect(within(archer).getByText("You can create it as a custom exercise.")).toBeTruthy();
   expect(create.classList.contains("small")).toBe(true);
   expect(find.classList.contains("small")).toBe(true);
-  const group = within(archer).getByRole("group", { name: "Not in Hevy yet" });
+  const group = within(archer).getByRole("group", { name: "Not in the Hevy app" });
   expect(within(group).getAllByRole("button")).toHaveLength(2);
   const incline = row("Incline Press");
   expect(within(incline).getByRole("group", { name: "Choose one" })).toBeTruthy();
   expect(within(incline).queryByRole("button", { name: /Create Incline Press in Hevy/ })).toBeNull();
-  expect(within(row("Barbell bench press")).queryByText("Create it in Hevy")).toBeNull();
+  expect(within(row("Barbell bench press")).queryByText("Create custom exercise")).toBeNull();
 });
 
-test("Create it in Hevy opens the row on the create form, focused on its first field, scrolled into view, and creates nothing", async () => {
+test("Create custom exercise opens the row on the create form, focused on its first field, scrolled into view, and creates nothing", async () => {
   const scroll = vi.fn();
   Element.prototype.scrollIntoView = scroll;
   render(<AddFlow url={URL_PARAM} />);
   await list();
-  await userEvent.click(within(row("Archer Pull")).getByRole("button", { name: "Create Archer Pull in Hevy" }));
+  await userEvent.click(within(row("Archer Pull")).getByRole("button", { name: "Create custom exercise: Archer Pull" }));
   expect(nameBtn("Archer Pull").getAttribute("aria-expanded")).toBe("true");
   const panel = document.getElementById(nameBtn("Archer Pull").getAttribute("aria-controls")!)!;
   const field = within(panel).getByLabelText("Name") as HTMLInputElement;
@@ -488,7 +489,7 @@ test("Create it in Hevy opens the row on the create form, focused on its first f
   expect(scroll).toHaveBeenCalled();
   expect(customCalls()).toHaveLength(0);
   // Open, the row's shortcut buttons are gone: the card has the form.
-  expect(within(row("Archer Pull")).queryByRole("button", { name: "Create Archer Pull in Hevy" })).toBeNull();
+  expect(within(row("Archer Pull")).queryByRole("button", { name: "Create custom exercise: Archer Pull" })).toBeNull();
   expect(within(panel).getByRole("button", { name: "Create custom exercise" })).toBeTruthy();
 });
 
@@ -506,7 +507,7 @@ test("opening another row's shortcut moves to that row and its field", async () 
   render(<AddFlow url={URL_PARAM} />);
   await list();
   await userEvent.click(within(row("Archer Pull")).getByRole("button", { name: "Find a similar exercise for Archer Pull" }));
-  await userEvent.click(within(row("Zork Lift")).getByRole("button", { name: "Create Zork Lift in Hevy" }));
+  await userEvent.click(within(row("Zork Lift")).getByRole("button", { name: "Create custom exercise: Zork Lift" }));
   expect(nameBtn("Archer Pull").getAttribute("aria-expanded")).toBe("false");
   expect((document.activeElement as HTMLInputElement).value).toBe("Zork Lift");
 });
@@ -519,13 +520,13 @@ test("the line above Save names what is left, in plain words, for each mix", asy
     await list();
   };
   await withRows([ex("Incline Press"), ex("Archer Pull"), ex("Zork Lift")]);
-  expect(hint()).toBe("3 exercises still need you: 1 to choose, 2 not in Hevy yet.");
+  expect(hint()).toBe("3 exercises still need you: 1 to choose, 2 not in the Hevy app.");
   await withRows([ex("Barbell bench press"), ex("Archer Pull"), ex("Zork Lift")]);
-  expect(hint()).toBe("2 exercises still need you: 2 not in Hevy yet.");
+  expect(hint()).toBe("2 exercises still need you: 2 not in the Hevy app.");
   await withRows([ex("Barbell bench press"), ex("Incline Press")]);
   expect(hint()).toBe("1 exercise still needs you: 1 to choose.");
   await withRows([ex("Barbell bench press"), ex("Archer Pull")]);
-  expect(hint()).toBe("1 exercise still needs you: 1 not in Hevy yet.");
+  expect(hint()).toBe("1 exercise still needs you: 1 not in the Hevy app.");
   expect((screen.getByRole("button", { name: "Save to new routine" }) as HTMLButtonElement).disabled).toBe(true);
 });
 
@@ -533,5 +534,5 @@ test("the line also names the other things that block a save", async () => {
   render(<AddFlow url={URL_PARAM} />);
   await list();
   await userEvent.clear(screen.getByLabelText("New routine name"));
-  expect(hint()).toBe("2 exercises still need you: 1 to choose, 1 not in Hevy yet. (+1 more)");
+  expect(hint()).toBe("2 exercises still need you: 1 to choose, 1 not in the Hevy app. (+1 more)");
 });

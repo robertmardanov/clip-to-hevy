@@ -259,7 +259,7 @@ test("the row button is described by its status line", async () => {
   const meta = document.getElementById(btn.getAttribute("aria-describedby")!)!;
   expect(meta.textContent).toContain("3 sets");
   const need = document.getElementById(nameBtn("Archer Pull").getAttribute("aria-describedby")!)!;
-  expect(need.textContent).toContain("Not in Hevy yet");
+  expect(need.textContent).toContain("Not in the Hevy app");
 });
 
 // ---- fix round 1 ----

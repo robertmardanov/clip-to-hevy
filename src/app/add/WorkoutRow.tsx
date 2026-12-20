@@ -68,6 +68,7 @@ export default function WorkoutRow({ card, index, templates, dispatch, open, kee
         {/* Nothing in Hevy comes close: say so and offer the two ways on. Open, the card itself has the form and the search. */}
         {!chosen && choices.length === 0 && !open && (
           <div className="row-choices" role="group" aria-labelledby={`${id}-need`}>
+            <p className="hint row-note">{WORKOUT.notInHevyNote}</p>
             <button type="button" className="btn small primary" aria-label={WORKOUT.createItLabel(card.name)} onClick={() => onOpenFor("create")}>
               {WORKOUT.createIt}
             </button>

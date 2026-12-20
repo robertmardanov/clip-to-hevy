@@ -303,7 +303,7 @@ describe("Create custom exercise: exactly one request per card", () => {
     await waitFor(() => expect(within(panelOf("Archer Pull")).getByRole("button", { name: "Create custom exercise" })).toBeTruthy());
     release();
     await new Promise((r) => setTimeout(r, 20));
-    expect(within(row("Archer Pull")).getByText("Not in Hevy yet")).toBeTruthy();
+    expect(within(row("Archer Pull")).getByText("Not in the Hevy app")).toBeTruthy();
     expect(within(row("Archer Pull")).queryByText("Archer Pull", { selector: ".row-chosen" })).toBeNull();
   });
 });

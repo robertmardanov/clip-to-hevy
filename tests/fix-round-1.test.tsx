@@ -177,8 +177,8 @@ describe("a failed request on a closed row while another row is open", () => {
     expect(arch.getAttribute("aria-expanded")).toBe("false");
     expect(document.activeElement).toBe(sets);
     expect(sets.value).toBe("4");
-    expect(within(arch.closest("li")!).getByText("Not in Hevy yet")).toBeTruthy();
-    expect(document.getElementById("save-hint")?.textContent).toBe('1 exercise still needs you: 1 not in Hevy yet.');
+    expect(within(arch.closest("li")!).getByText("Not in the Hevy app")).toBeTruthy();
+    expect(document.getElementById("save-hint")?.textContent).toBe('1 exercise still needs you: 1 not in the Hevy app.');
     await userEvent.click(arch);
     expect(within(panelOfBtn(arch)).getByText("Couldn’t create the exercise in Hevy. Your edits are still here. Try again.")).toBeTruthy();
   });
